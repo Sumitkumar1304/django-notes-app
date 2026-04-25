@@ -12,7 +12,7 @@ RUN apt-get update && apt-get install -y \
     gcc \
     default-libmysqlclient-dev \
     pkg-config \
-    netcat \
+    netcat-openbsd \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy requirements first (for caching)
@@ -27,5 +27,5 @@ COPY . .
 # Expose port
 EXPOSE 8000
 
-# Default command (Compose will override this)
+# Default command (used if docker-compose doesn't override)
 CMD ["gunicorn", "notesapp.wsgi:application", "--bind", "0.0.0.0:8000"]
