@@ -33,6 +33,15 @@ services:
     depends_on:
       - db
     restart: always
+
+    #  ADD THIS (FIX YOUR ERROR)
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+
     networks:
       - notes-app-nw
 
@@ -44,11 +53,18 @@ services:
       MYSQL_DATABASE: test_db
       MYSQL_USER: django
       MYSQL_PASSWORD: django
+
+    #  IMPROVED (use named volume instead of local folder)
     volumes:
-      - ./data/mysql/db:/var/lib/mysql
+      - mysql_data:/var/lib/mysql
+
     restart: always
     networks:
       - notes-app-nw
+
+# ADD THIS (named volume)
+volumes:
+  mysql_data:
 
 networks:
   notes-app-nw:
